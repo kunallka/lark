@@ -72,6 +72,16 @@ jobs:
             2>&1 | tee /tmp/lark-boot.log || true
           grep -q "login:" /tmp/lark-boot.log
 
+      - name: Publish boot log if the test failed
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: image-debug
+          name: Lark image debug
+          body: "Boot log for the installed Lark image."
+          files: /tmp/lark-boot.log
+          fail_on_unmatched_files: false
+
       - name: Compress the image
         run: zstd -T0 -19 -f /tmp/lark-root.img -o lark-root.img.zst
 
