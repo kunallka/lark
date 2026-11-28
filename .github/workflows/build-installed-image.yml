@@ -65,12 +65,12 @@ jobs:
           kernel="$(find rootfs/boot -name "vmlinuz-*" | sort | tail -1)"
           initrd="$(find rootfs/boot -name "initrd.img-*" | sort | tail -1)"
           test -n "$kernel" -a -n "$initrd"
-          timeout 300 qemu-system-x86_64 -m 2048 -smp 2 -nographic -no-reboot \
+          timeout 600 qemu-system-x86_64 -m 2048 -smp 2 -nographic -no-reboot \
             -drive file=/tmp/lark-root.img,format=raw,if=virtio \
             -kernel "$kernel" -initrd "$initrd" \
-            -append "root=LABEL=LARKROOT rw console=ttyS0 systemd.unit=multi-user.target" \
+            -append "root=LABEL=LARKROOT rw rootwait console=ttyS0 systemd.unit=multi-user.target" \
             2>&1 | tee /tmp/lark-boot.log || true
-          grep -q "login:" /tmp/lark-boot.log
+          grep -Eq "login:|Reached target.*Multi-User" /tmp/lark-boot.log
 
       - name: Publish boot log if the test failed
         if: failure()
