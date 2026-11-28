@@ -18,7 +18,13 @@ EOF
 
 # Create the desktop account. The live image intentionally has no normal user.
 if ! chroot "$ROOT" id lark >/dev/null 2>&1; then
-  chroot "$ROOT" useradd -m -s /bin/bash -G sudo,audio,video,render,input,plugdev,netdev,bluetooth,lpadmin lark
+  groups=""
+  for g in sudo audio video render input plugdev netdev bluetooth lpadmin; do
+    if chroot "$ROOT" getent group "$g" >/dev/null 2>&1; then
+      groups="${groups:+${groups},}${g}"
+    fi
+  done
+  chroot "$ROOT" useradd -m -s /bin/bash -G "${groups:-sudo}" lark
 fi
 echo 'lark:lark' | chroot "$ROOT" chpasswd
 echo 'lark ALL=(ALL:ALL) ALL' > "$ROOT/etc/sudoers.d/10-lark"
