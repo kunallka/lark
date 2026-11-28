@@ -65,7 +65,7 @@ jobs:
           kernel="$(find rootfs/boot -name "vmlinuz-*" | sort | tail -1)"
           initrd="$(find rootfs/boot -name "initrd.img-*" | sort | tail -1)"
           test -n "$kernel" -a -n "$initrd"
-          timeout 600 qemu-system-x86_64 -m 2048 -smp 2 -nographic -no-reboot \
+          sudo timeout 600 qemu-system-x86_64 -m 2048 -smp 2 -nographic -no-reboot \
             -drive file=/tmp/lark-root.img,format=raw,if=virtio \
             -kernel "$kernel" -initrd "$initrd" \
             -append "root=LABEL=LARKROOT rw rootwait console=ttyS0 systemd.unit=multi-user.target" \
