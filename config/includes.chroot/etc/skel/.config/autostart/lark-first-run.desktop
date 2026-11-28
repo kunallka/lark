@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lark First Run
+Comment=Apply Lark's initial desktop settings
+Exec=/usr/local/bin/lark-first-run
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

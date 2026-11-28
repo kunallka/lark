@@ -1,0 +1,31 @@
+#!/bin/sh
+# Add an Install Lark icon to the live desktop only.
+set -eu
+
+[ -d /run/live ] || exit 0
+
+desktop_dir="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+if [ -z "$desktop_dir" ] || [ "$desktop_dir" = "$HOME" ]; then
+    desktop_dir="$HOME/Desktop"
+fi
+mkdir -p "$desktop_dir"
+
+icon="$desktop_dir/Install Lark.desktop"
+cat > "$icon" <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Install Lark
+Comment=Install Lark on this computer
+Exec=/usr/local/bin/lark-install
+Icon=lark
+Terminal=false
+Categories=System;
+EOF
+chmod 0755 "$icon"
+
+# Also put it in the application menu so it is easy to find if desktop icons
+# are hidden on this Plasma layout.
+menu_dir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+mkdir -p "$menu_dir"
+cp -f "$icon" "$menu_dir/install-lark.desktop"
+chmod 0644 "$menu_dir/install-lark.desktop"

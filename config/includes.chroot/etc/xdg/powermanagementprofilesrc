@@ -1,0 +1,13 @@
+[AC][DimDisplay]
+idleTime=300000
+
+[AC][SuspendSession]
+idleTime=900000
+suspendType=1
+
+[Battery][DimDisplay]
+idleTime=150000
+
+[Battery][SuspendSession]
+idleTime=600000
+suspendType=1

@@ -1,0 +1,26 @@
+[General]
+ColorScheme=BreezeLight
+Name=Breeze Light
+BrowserApplication=firefox-esr.desktop
+TerminalApplication=konsole
+TerminalService=org.kde.konsole.desktop
+SingleClick=false
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+menuFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+toolBarFont=Noto Sans,10,-1,5,50,0,0,0,0,0
+XftAntialias=true
+XftHintStyle=hintslight
+XftSubPixel=rgb
+
+[Icons]
+Theme=breeze
+
+[KDE]
+AnimationDurationFactor=0.5
+LookAndFeelPackage=org.kde.breeze.desktop
+SingleClick=false
+UseSystemBell=false
+widgetStyle=Breeze
+
+[WM]
+activeFont=Noto Sans,10,-1,5,75,0,0,0,0,0

@@ -1,0 +1,46 @@
+# Lark: firmware, graphics, power, wireless, audio
+# Exact target: Dell Latitude 3120, Jasper Lake N6000, 8 GB, AX201, ALC256.
+# Deliberately no Realtek NIC, IPU camera, printer, scanner, or WWAN firmware.
+linux-image-amd64
+firmware-linux-free
+firmware-iwlwifi
+firmware-intel-graphics
+firmware-intel-sound
+firmware-sof-signed
+intel-microcode
+intel-media-va-driver
+mesa-va-drivers
+vainfo
+libavcodec-extra
+thermald
+power-profiles-daemon
+upower
+systemd-oomd
+systemd-timesyncd
+systemd-zram-generator
+accountsservice
+network-manager
+wpasupplicant
+iw
+rfkill
+bluez
+bluedevil
+bluez-obexd
+libspa-0.2-bluetooth
+pipewire
+pipewire-pulse
+pipewire-alsa
+pulseaudio-utils
+wireplumber
+alsa-ucm-conf
+alsa-utils
+udisks2
+gvfs
+gvfs-backends
+gvfs-fuse
+xserver-xorg
+xserver-xorg-input-libinput
+x11-xserver-utils
+xwayland
+fwupd
+fwupd-amd64-signed

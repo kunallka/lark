@@ -1,0 +1,13 @@
+#!/bin/sh
+# Open the local, offline Lark guide.
+set -eu
+page=/usr/share/lark/help/index.html
+if [ ! -f "$page" ]; then
+    echo "Lark Center is missing: $page" >&2
+    exit 1
+fi
+if command -v xdg-open >/dev/null 2>&1; then
+    xdg-open "$page"
+else
+    firefox-esr "$page"
+fi

@@ -1,0 +1,10 @@
+[Unit]
+Description=Clean the Lark package cache
+Documentation=man:apt-get(8)
+ConditionPathExists=/var/cache/apt/archives
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+ExecStart=/usr/bin/apt-get clean

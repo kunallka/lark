@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Lark Center
+Comment=Your guide to this laptop
+Exec=lark-center
+Icon=lark
+Terminal=false
+Categories=System;Settings;

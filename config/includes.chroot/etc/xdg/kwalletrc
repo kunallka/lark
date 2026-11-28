@@ -1,0 +1,4 @@
+[Wallet]
+Enabled=true
+First Use=false
+UseKWalletForAutologin=false

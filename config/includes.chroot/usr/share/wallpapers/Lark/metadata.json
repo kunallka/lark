@@ -1,0 +1,11 @@
+{
+  "KPlugin": {
+    "Authors": [
+      { "Name": "Lark" }
+    ],
+    "Description": "Lark's quiet teal wallpaper",
+    "Id": "Lark",
+    "License": "CC0-1.0",
+    "Name": "Lark"
+  }
+}

@@ -1,0 +1,55 @@
+name: Build Lark ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lark-iso-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Locate the Lark project
+        id: project
+        run: |
+          if [ -f Dockerfile ] && [ -f build.sh ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=lark" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the Debian 13 builder image
+        run: docker build -t lark-build "${{ steps.project.outputs.dir }}"
+
+      - name: Build the ISO
+        run: |
+          project="${{ steps.project.outputs.dir }}"
+          mkdir -p "$project/out"
+          docker run --privileged --rm \
+            -v "$PWD/$project/out:/build/out" \
+            lark-build
+
+      - name: Show checksum
+        run: cat "${{ steps.project.outputs.dir }}"/out/*.sha256
+
+      - name: Upload ISO and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: lark-iso
+          path: |
+            ${{ steps.project.outputs.dir }}/out/*.iso
+            ${{ steps.project.outputs.dir }}/out/*.sha256
+          if-no-files-found: error
+          retention-days: 14

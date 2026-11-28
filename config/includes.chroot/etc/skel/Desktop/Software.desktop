@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Software
+Comment=Find and install apps
+Exec=plasma-discover
+Icon=plasma-discover
+Terminal=false
+Categories=System;PackageManager;

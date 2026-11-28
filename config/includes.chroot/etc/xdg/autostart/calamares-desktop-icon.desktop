@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Add Lark Install Icon
+Comment=Add the installer shortcut on the live desktop
+Exec=/usr/local/bin/lark-add-install-icon
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-GNOME-Autostart-Phase=Initialization
+X-KDE-autostart-phase=1

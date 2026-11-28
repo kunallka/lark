@@ -1,0 +1,15 @@
+.git
+_research
+out
+cache
+binary
+chroot
+source
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+config/rootfs
+*.iso
+build.log

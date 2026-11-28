@@ -1,0 +1,28 @@
+#!/bin/sh
+# Launch Calamares from the live desktop with the least amount of fuss.
+set -eu
+
+if [ ! -d /run/live ]; then
+    echo "Lark is already installed. Open Lark Center instead." >&2
+    exit 0
+fi
+
+DISPLAY="${DISPLAY:-:0}"
+export DISPLAY
+export QT_QPA_PLATFORM=xcb
+
+# The installer runs as root; allow it to draw on the live X display.
+if command -v xhost >/dev/null 2>&1; then
+    xhost +si:localuser:root >/dev/null 2>&1 || true
+fi
+
+status=0
+if command -v sudo >/dev/null 2>&1 && sudo -n true >/dev/null 2>&1; then
+    sudo -n env DISPLAY="$DISPLAY" QT_QPA_PLATFORM=xcb calamares "$@" || status=$?
+elif command -v pkexec >/dev/null 2>&1; then
+    pkexec env DISPLAY="$DISPLAY" QT_QPA_PLATFORM=xcb calamares "$@" || status=$?
+else
+    env DISPLAY="$DISPLAY" QT_QPA_PLATFORM=xcb calamares "$@" || status=$?
+fi
+
+exit "$status"

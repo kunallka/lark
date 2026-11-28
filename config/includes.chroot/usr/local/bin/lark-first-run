@@ -1,0 +1,54 @@
+#!/bin/sh
+# One-time, friendly desktop setup after the first login.
+set -eu
+
+state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/lark"
+mkdir -p "$state_dir"
+log="$state_dir/first-run.log"
+exec >>"$log" 2>&1
+echo "--- $(date) ---"
+
+marker="${XDG_CONFIG_HOME:-$HOME/.config}/lark/first-run-done"
+if [ -e "$marker" ]; then
+    exit 0
+fi
+
+i=0
+while [ "$i" -lt 30 ]; do
+    if pgrep -x plasmashell >/dev/null 2>&1; then
+        break
+    fi
+    i=$((i + 1))
+    sleep 1
+done
+
+if command -v plasma-apply-colorscheme >/dev/null 2>&1; then
+    plasma-apply-colorscheme BreezeLight >/dev/null 2>&1 || true
+fi
+if command -v plasma-apply-wallpaperimage >/dev/null 2>&1; then
+    plasma-apply-wallpaperimage /usr/share/wallpapers/Lark/contents/images/1366x768.png >/dev/null 2>&1 || true
+fi
+
+if command -v kwriteconfig6 >/dev/null 2>&1; then
+    for key in blurEnabled contrastEnabled slideEnabled wobblywindowsEnabled magiclampEnabled; do
+        kwriteconfig6 --file kwinrc --group Plugins --key "$key" false || true
+    done
+    kwriteconfig6 --file kwinrc --group Compositing --key AnimationSpeed 3 || true
+    kwriteconfig6 --file kwinrc --group Compositing --key LatencyPolicy Low || true
+    kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 0.5 || true
+fi
+
+if command -v qdbus6 >/dev/null 2>&1; then
+    qdbus6 org.kde.KWin /KWin reconfigure >/dev/null 2>&1 || true
+fi
+if command -v powerprofilesctl >/dev/null 2>&1; then
+    powerprofilesctl set balanced >/dev/null 2>&1 || true
+fi
+
+mkdir -p "$(dirname "$marker")"
+date > "$marker"
+rm -f "${XDG_CONFIG_HOME:-$HOME/.config}/autostart/lark-first-run.desktop"
+
+if command -v notify-send >/dev/null 2>&1; then
+    notify-send -a Lark -i lark "Welcome to Lark" "Your desktop is ready. Open Lark Center for a quick tour." || true
+fi

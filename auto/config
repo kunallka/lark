@@ -1,0 +1,52 @@
+#!/bin/sh
+# Lark live-build configuration.
+# Run from the project root; live-build calls this through `lb config`.
+set -eu
+
+cd "$(dirname "$0")/.."
+
+lb config noauto \
+  --mode debian \
+  --distribution trixie \
+  --architecture amd64 \
+  --binary-image iso-hybrid \
+  --archive-areas "main contrib non-free non-free-firmware" \
+  --bootloaders "syslinux,grub-efi" \
+  --uefi-secure-boot auto \
+  --debian-installer none \
+  --linux-flavours amd64 \
+  --linux-packages linux-image \
+  --initramfs live-boot \
+  --initramfs-compression gzip \
+  --initsystem systemd \
+  --system live \
+  --apt-recommends false \
+  --apt-indices false \
+  --firmware-chroot true \
+  --firmware-binary false \
+  --debconf-frontend noninteractive \
+  --debconf-priority critical \
+  --memtest none \
+  --loadlin false \
+  --win32-loader false \
+  --zsync false \
+  --source false \
+  --checksums sha256 \
+  --chroot-squashfs-compression-type zstd \
+  --chroot-squashfs-compression-level 10 \
+  --image-name lark \
+  --iso-application "Lark" \
+  --iso-publisher "Lark" \
+  --iso-preparer "Lark build system" \
+  --iso-volume "LARK" \
+  --bootappend-live "boot=live components quiet splash loglevel=3 mem_sleep_default=deep i915.enable_guc=2 zswap.enabled=0" \
+  --mirror-bootstrap "http://deb.debian.org/debian/" \
+  --mirror-chroot "http://deb.debian.org/debian/" \
+  --mirror-chroot-security "http://deb.debian.org/debian-security/" \
+  --mirror-binary "http://deb.debian.org/debian/" \
+  --mirror-binary-security "http://deb.debian.org/debian-security/" \
+  --security true \
+  --updates true \
+  --backports false \
+  --utc-time true \
+  --cache true

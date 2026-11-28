@@ -1,0 +1,39 @@
+---
+componentName: lark
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 800px,580px
+windowPlacement: center
+
+strings:
+  productName: Lark
+  shortProductName: Lark
+  version: "1.0"
+  shortVersion: "1.0"
+  versionedName: Lark 1.0
+  shortVersionedName: Lark 1.0
+  bootloaderEntryName: Lark
+  productUrl: https://debian.org
+  supportUrl: https://www.debian.org/support
+  knownIssuesUrl: https://bugs.debian.org
+  releaseNotesUrl: https://www.debian.org/releases/trixie/releasenotes
+  donateUrl: https://www.debian.org
+
+sidebar: widget
+navigation: widget
+
+images:
+  productLogo: lark-logo.png
+  productIcon: lark-logo.png
+  productWelcome: welcome.png
+
+slideshow: show.qml
+
+style:
+  SidebarBackground: "#0B1F26"
+  SidebarText: "#F4E9D8"
+  SidebarTextCurrent: "#FFFFFF"
+  SidebarBackgroundCurrent: "#12343B"
+
+slideshowAPI: 2

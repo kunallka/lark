@@ -1,0 +1,36 @@
+[Plymouth Theme]
+Name=Lark
+Description=A quiet, light Lark boot screen.
+ModuleName=two-step
+
+[two-step]
+Title=Lark
+Subtitle=Light by nature.
+LogoImage=/usr/share/plymouth/themes/lark/logo.png
+Font=Cantarell 12
+TitleFont=Cantarell Light 30
+ImageDir=/usr/share/plymouth/themes/lark
+BackgroundImage=/usr/share/plymouth/themes/lark/background.png
+UseFirmwareBackground=false
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.382
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.382
+HorizontalAlignment=.5
+VerticalAlignment=.7
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x0B1F26
+BackgroundEndColor=0x12343B
+ProgressBarBackgroundColor=0x12343B
+ProgressBarForegroundColor=0x6FD3C3
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false

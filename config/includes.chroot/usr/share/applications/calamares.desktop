@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Lark
+Comment=Install Lark on this computer
+Exec=/usr/local/bin/lark-install
+Icon=lark
+Terminal=false
+NoDisplay=true
+Categories=System;

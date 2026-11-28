@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Lark Center</title>
+<style>
+  :root {
+    --ink: #0b1f26;
+    --deep: #12343b;
+    --mint: #6fd3c3;
+    --sand: #f4e9d8;
+    --coral: #f28c6b;
+    --paper: #fbf8f2;
+    --text: #173038;
+    --muted: #5d7478;
+    --line: #d9e4e2;
+    --card: #ffffff;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--text);
+    font-family: 'Noto Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.55;
+    font-size: 16px;
+  }
+  a { color: #0b6b63; }
+  .hero {
+    background: linear-gradient(135deg, var(--ink), var(--deep));
+    color: var(--sand);
+    padding: 34px 24px 44px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 58px; height: 58px; border-radius: 14px; }
+  .brand h1 { margin: 0; font-size: 34px; font-weight: 300; letter-spacing: .01em; }
+  .brand p { margin: 2px 0 0; color: #a9c7c4; font-size: 15px; }
+  .hero h2 { margin: 34px 0 8px; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; font-weight: 600; }
+  .hero .lead { margin: 0; max-width: 620px; color: #d8e5e2; font-size: 18px; }
+  .hero .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .button {
+    display: inline-block; border: 1px solid #7ddfd2; color: var(--ink);
+    background: var(--mint); padding: 10px 16px; border-radius: 999px;
+    text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  .button.secondary { background: transparent; color: var(--sand); border-color: #5d8583; }
+  main { padding: 28px 24px 56px; }
+  .notice {
+    background: #fff3ea; border: 1px solid #f6cdb8; border-left: 5px solid var(--coral);
+    padding: 14px 16px; border-radius: 12px; margin: 0 0 24px;
+  }
+  .notice strong { color: #8a3c24; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px; box-shadow: 0 2px 0 rgba(11,31,38,.03);
+  }
+  .card h3 { margin: 0 0 8px; font-size: 19px; color: var(--ink); }
+  .card p { margin: 0 0 10px; }
+  .card ul { margin: 0; padding-left: 20px; }
+  .card li { margin: 6px 0; }
+  .step {
+    display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center;
+    border-radius: 50%; background: var(--deep); color: var(--mint); font-weight: 700; font-size: 13px;
+    margin-right: 8px;
+  }
+  section { margin-top: 34px; }
+  section > h2 { font-size: 25px; margin: 0 0 12px; color: var(--ink); }
+  .laptop { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+  .spec { background: #eef6f4; border: 1px solid #d3e7e3; border-radius: 12px; padding: 12px 14px; }
+  .spec b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .spec span { font-weight: 600; color: var(--ink); }
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .quiet { color: var(--muted); font-size: 14px; }
+  .keys { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; }
+  kbd {
+    font-family: 'Noto Sans Mono', ui-monospace, monospace; font-size: 13px;
+    background: #eaf1ef; border: 1px solid #cfdedb; border-bottom-width: 2px;
+    border-radius: 6px; padding: 2px 7px; color: var(--ink); white-space: nowrap;
+  }
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; color: var(--muted); font-size: 13px; }
+  .top { position: fixed; right: 16px; bottom: 16px; background: var(--ink); color: var(--sand);
+    text-decoration: none; border-radius: 999px; padding: 10px 14px; font-size: 13px; box-shadow: 0 4px 14px rgba(11,31,38,.2); }
+  @media print {
+    .hero { background: #fff; color: #000; padding: 10px 0; }
+    .hero .lead, .brand p { color: #333; }
+    .button, .top { display: none; }
+    .card, .spec { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body id='top'>
+<header class='hero'>
+  <div class='wrap'>
+    <div class='brand'>
+      <img src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPHJlY3Qgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIHJ4PSI1NiIgZmlsbD0iIzBCMUYyNiIvPgogIDxyZWN0IHg9IjkiIHk9IjkiIHdpZHRoPSIyMzgiIGhlaWdodD0iMjM4IiByeD0iNDkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFCNDY0RSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGc+CiAgICA8cG9seWdvbiBwb2ludHM9IjUwLDE1OCA5MiwxNTEgMTMyLDEyNyAxNTcsMTAxIDE3NCw5NCAxODEsMTAxIDE2OSwxMTYgMTM3LDE1MCA5NCwxNjYiIGZpbGw9IiM2RkQzQzMiLz4KICAgIDxjaXJjbGUgY3g9IjE3MyIgY3k9Ijk5IiByPSIxNyIgZmlsbD0iIzZGRDNDMyIvPgogICAgPHBvbHlnb24gcG9pbnRzPSIxODQsOTYgMjA1LDEwMyAxODQsMTExIiBmaWxsPSIjRjI4QzZCIi8+CiAgICA8Y2lyY2xlIGN4PSIxNzUiIGN5PSI5NyIgcj0iNC41IiBmaWxsPSIjMEIxRjI2Ii8+CiAgICA8cG9seWdvbiBwb2ludHM9Ijk0LDE1MSAxMjQsMTI4IDE1MCwxMDQgMTU3LDExMyAxMzIsMTQzIDEwMSwxNjAiIGZpbGw9IiNGNEU5RDgiLz4KICAgIDxwb2x5bGluZSBwb2ludHM9IjUxLDE1OCAzMywxNjkgNTQsMTcxIiBmaWxsPSJub25lIiBzdHJva2U9IiM2RkQzQzMiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4K' alt='Lark logo'>
+      <div>
+        <h1>Lark Center</h1>
+        <p>Light by nature.</p>
+      </div>
+    </div>
+    <h2>A plain-language guide to your laptop.</h2>
+    <p class='lead'>Everything here works offline. No account, no jargon, and no surprises.</p>
+    <div class='actions'>
+      <a class='button' href='#start'>Start here</a>
+      <a class='button secondary' href='#install'>Installing Lark</a>
+      <a class='button secondary' href='#help'>If something goes wrong</a>
+    </div>
+  </div>
+</header>
+<main class='wrap'>
+  <div class='notice'>
+    <strong>First time here?</strong> Connect to Wi-Fi first. Then open <b>Software</b> to check for updates.
+  </div>
+
+  <section id='laptop'>
+    <h2>Your laptop</h2>
+    <p class='quiet'>Lark is tuned for this exact machine. The settings are deliberately modest: less background work, less heat, and more of your memory available for the things you actually use.</p>
+    <div class='laptop'>
+      <div class='spec'><b>Model</b><span>Dell Latitude 3120</span></div>
+      <div class='spec'><b>Processor</b><span>Intel Pentium Silver N6000</span></div>
+      <div class='spec'><b>Memory</b><span>8 GB</span></div>
+      <div class='spec'><b>Storage</b><span>128 GB NVMe SSD</span></div>
+      <div class='spec'><b>Display</b><span>13.3-inch HD, 1366 x 768</span></div>
+      <div class='spec'><b>Graphics</b><span>Intel UHD Graphics</span></div>
+    </div>
+  </section>
+
+  <section id='start'>
+    <h2>Start here</h2>
+    <div class='grid'>
+      <article class='card' id='wifi'>
+        <h3><span class='step'>1</span>Connect to Wi-Fi</h3>
+        <ul>
+          <li>Click the network icon in the bottom-right corner.</li>
+          <li>Choose your network, then type the password.</li>
+          <li>Open <b>Software</b> and let it check for updates.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3><span class='step'>2</span>Install apps</h3>
+        <ul>
+          <li>Open <b>Software</b> (Discover).</li>
+          <li>Search for an app, then press <b>Install</b>.</li>
+          <li>Updates appear in the same place.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3><span class='step'>3</span>Files and photos</h3>
+        <ul>
+          <li><b>Files</b> opens your home folder and USB sticks.</li>
+          <li><b>Pictures</b> and <b>Downloads</b> are in the sidebar.</li>
+          <li>Double-click a photo to open it in Gwenview.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3><span class='step'>4</span>Sound and Bluetooth</h3>
+        <ul>
+          <li>Use the speaker icon to change volume or output.</li>
+          <li>Click the Bluetooth icon to pair headphones or a mouse.</li>
+          <li>Printers live in <b>System Settings &gt; Printers &amp; Scanners</b>.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3><span class='step'>5</span>Battery and performance</h3>
+        <ul>
+          <li>Lark starts in <b>Balanced</b> mode: quiet and cool.</li>
+          <li>Close browser tabs you are not using; 8 GB goes further that way.</li>
+          <li>Close the lid to sleep. Lark does not hibernate.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3><span class='step'>6</span>Make it yours</h3>
+        <ul>
+          <li>Right-click the desktop to change the wallpaper.</li>
+          <li><b>System Settings</b> changes colours, text size, and shortcuts.</li>
+          <li>Everything is optional. The defaults are already tuned.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id='apps'>
+    <h2>What is already installed</h2>
+    <div class='split'>
+      <div class='card'>
+        <h3>Everyday apps</h3>
+        <ul>
+          <li><b>Firefox</b> for the web</li>
+          <li><b>LibreOffice</b> for documents, spreadsheets, and slides</li>
+          <li><b>Haruna</b> for music and video</li>
+          <li><b>Dolphin</b> for files, <b>Gwenview</b> for photos</li>
+          <li><b>Okular</b> for PDFs, <b>Kate</b> for text</li>
+          <li><b>Ark</b> for zip files, <b>Spectacle</b> for screenshots</li>
+        </ul>
+      </div>
+      <div class='card'>
+        <h3>Good to know</h3>
+        <ul>
+          <li>No Lark account is needed.</li>
+          <li>No telemetry is sent by Lark.</li>
+          <li>Security updates install automatically.</li>
+          <li>Your documents stay on this laptop unless you choose to share them.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id='updates'>
+    <h2>Keeping Lark fresh</h2>
+    <div class='split'>
+      <div class='card'>
+        <h3>Updates</h3>
+        <p>Security updates are downloaded and installed in the background. When a restart is needed, you will see a gentle reminder.</p>
+        <p>For app updates and new features, open <b>Software</b> and choose <b>Updates</b>.</p>
+      </div>
+      <div class='card'>
+        <h3>Restarting</h3>
+        <p>Save your work, then use the power menu in the bottom-right corner. <b>Restart</b> is the normal choice after a system update.</p>
+        <p>If an app freezes, wait a few seconds, then close it and open it again.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id='install'>
+    <h2>Installing Lark</h2>
+    <div class='split'>
+      <div class='card'>
+        <h3>Before you start</h3>
+        <ul>
+          <li>Back up anything important to another drive or to the cloud.</li>
+          <li>If Windows uses BitLocker, turn BitLocker off or suspend it first.</li>
+          <li>Keep the laptop plugged in.</li>
+          <li>Turn off Windows Fast Startup if you plan to keep Windows.</li>
+        </ul>
+      </div>
+      <div class='card'>
+        <h3>Two simple choices</h3>
+        <p><b>Erase disk</b> replaces Windows and is the simplest, fastest option. Use it only after your backup is complete.</p>
+        <p><b>Install alongside</b> keeps Windows and asks you to choose at startup. It needs free disk space and a little more care.</p>
+      </div>
+      <div class='card'>
+        <h3>Secure Boot</h3>
+        <p>Lark includes a signed boot chain for UEFI Secure Boot. On this Dell, Secure Boot can normally stay on.</p>
+        <p>If the installer will not start, restart, press <b>F2</b> at the Dell logo, and turn Secure Boot off. If you install with Secure Boot off, leave it off: turning it back on can stop Lark from booting. Re-enable it only if the installer was run with Secure Boot on.</p>
+      </div>
+      <div class='card'>
+        <h3>After installation</h3>
+        <ul>
+          <li>Remove the USB stick when asked, then restart.</li>
+          <li>Sign in with the name and password you chose.</li>
+          <li>Connect to Wi-Fi and open <b>Lark Center</b> again if you need it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id='windows'>
+    <h2>If you kept Windows</h2>
+    <div class='card'>
+      <p>Your Windows files appear as another drive in <b>Files</b>. If the drive is BitLocker-encrypted, Lark cannot open it; start Windows, unlock the drive, and copy what you need.</p>
+      <p>At startup, the GRUB menu lets you choose Lark or Windows. If Windows starts directly, tap F12 and choose the Lark entry. Do not delete the Windows drive from Lark unless you are sure you no longer need it.</p>
+    </div>
+  </section>
+
+  <section id='help'>
+    <h2>If something goes wrong</h2>
+    <div class='grid'>
+      <article class='card'>
+        <h3>It feels slow</h3>
+        <ul>
+          <li>Close tabs and apps you are not using.</li>
+          <li>Check <b>System Monitor</b> for one app using everything.</li>
+          <li>Restart. It clears temporary memory and is not a defeat.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3>No sound</h3>
+        <ul>
+          <li>Click the speaker icon and check the output device.</li>
+          <li>Try headphones; if they work, the speakers are muted or selected wrong.</li>
+          <li>Open <b>System Settings &gt; Sound</b> for more choices.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3>Wi-Fi will not connect</h3>
+        <ul>
+          <li>Turn Wi-Fi off and on again from the network icon.</li>
+          <li>Move closer to the router, then try again.</li>
+          <li>Restart the laptop if the network list is empty.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3>The screen is black</h3>
+        <ul>
+          <li>Press a key or move the touchpad to wake it.</li>
+          <li>Hold the power button for 10 seconds, then start again.</li>
+          <li>If it happens often, start in <b>Advanced options</b> from the boot menu.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3>An app will not open</h3>
+        <ul>
+          <li>Wait 10 seconds, then try once more.</li>
+          <li>Open <b>System Monitor</b> and end the stuck app.</li>
+          <li>Restart if the whole desktop feels stuck.</li>
+        </ul>
+      </article>
+      <article class='card'>
+        <h3>You need a fresh start</h3>
+        <ul>
+          <li>Back up your files first.</li>
+          <li>Start from the Lark USB stick and choose <b>Erase disk</b>.</li>
+          <li>This removes everything on the laptop, including Windows.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id='shortcuts'>
+    <h2>Handy keys</h2>
+    <div class='card'>
+      <div class='keys'>
+        <kbd>Super</kbd><span>Open the application menu</span>
+        <kbd>Super + E</kbd><span>Open Files</span>
+        <kbd>Print Screen</kbd><span>Take a screenshot</span>
+        <kbd>Super + L</kbd><span>Lock the screen</span>
+        <kbd>Super + Tab</kbd><span>Switch between open windows</span>
+        <kbd>Ctrl + Alt + T</kbd><span>Open a terminal (optional)</span>
+      </div>
+    </div>
+  </section>
+
+  <section id='about'>
+    <h2>About Lark</h2>
+    <div class='split'>
+      <div class='card'>
+        <h3>Lark 1.0</h3>
+        <p>Built on Debian 13 (Trixie) with KDE Plasma 6. Made for the Dell Latitude 3120 and similar low-power laptops.</p>
+        <p class='quiet'>Light by nature. No account. No telemetry. No unnecessary services.</p>
+      </div>
+      <div class='card'>
+        <h3>Credits</h3>
+        <p>Lark's original artwork is released under CC0. The boot spinner frames come from the Debian <b>plymouth-themes</b> package and remain under their original licence. Debian, KDE, Firefox, LibreOffice, and the other apps keep their own licences.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Lark Center is stored on this laptop. It works without an internet connection. Last updated for Lark 1.0.</p>
+    <p><button class='button' onclick='window.print()'>Print this guide</button></p>
+  </footer>
+</main>
+<a class='top' href='#top'>Back to top</a>
+</body>
+</html>

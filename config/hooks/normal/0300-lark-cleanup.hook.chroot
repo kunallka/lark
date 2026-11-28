@@ -1,0 +1,7 @@
+#!/bin/sh
+# Trim build residue; the live filesystem should not carry package lists.
+set -eu
+rm -rf /var/lib/apt/lists/*
+rm -f /var/cache/apt/archives/*.deb
+apt-get clean
+rm -rf /tmp/* /var/tmp/*

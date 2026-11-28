@@ -1,0 +1,10 @@
+# Lark: Calamares, plus the pieces it needs to install a bootable system
+calamares
+calamares-settings-debian
+shim-signed
+grub-efi-amd64-signed
+grub-efi-amd64-bin
+grub-efi
+efibootmgr
+os-prober
+parted

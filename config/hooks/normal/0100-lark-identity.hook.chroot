@@ -1,0 +1,85 @@
+#!/bin/sh
+# Lark identity, permissions, and first-boot service wiring.
+set -eu
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+cat > /etc/os-release <<'EOF'
+PRETTY_NAME="Lark 1.0 (Trixie)"
+NAME="Lark"
+VERSION_ID="1.0"
+VERSION="1.0 (Trixie)"
+VERSION_CODENAME=trixie
+ID=lark
+ID_LIKE=debian
+DEBIAN_CODENAME=trixie
+ANSI_COLOR="0;36"
+LOGO=lark
+DOCUMENTATION_URL="file:///usr/share/lark/help/index.html"
+EOF
+
+cat > /etc/lsb-release <<'EOF'
+DISTRIB_ID=Lark
+DISTRIB_RELEASE=1.0
+DISTRIB_CODENAME=trixie
+DISTRIB_DESCRIPTION="Lark 1.0 (Trixie)"
+EOF
+
+cat > /etc/issue <<'EOF'
+Lark 1.0  \n  \l
+
+EOF
+cp /etc/issue /etc/issue.net
+
+cat > /etc/lark-release <<'EOF'
+LARK_VERSION="1.0.0"
+LARK_CODENAME="Trixie"
+LARK_TAGLINE="Light by nature."
+LARK_HARDWARE="Dell Latitude 3120"
+EOF
+
+# Make the helper scripts and desktop launchers runnable even when the
+# project is built from a Windows checkout where executable bits are lost.
+for f in /usr/local/bin/lark-* /usr/local/sbin/lark-*; do
+    [ -e "$f" ] && chmod 0755 "$f"
+done
+for f in /etc/skel/Desktop/*.desktop /etc/xdg/autostart/*.desktop; do
+    [ -e "$f" ] && chmod 0755 "$f"
+done
+
+# libpam-kwallet5 ships the PAM module and an commented example in
+# Debian's sddm PAM file. Enable it so the wallet unlocks at login.
+if [ -f /etc/pam.d/sddm ]; then
+    sed -i '/pam_kwallet5/s/^-//' /etc/pam.d/sddm
+fi
+
+mkdir -p /etc/X11
+echo /usr/bin/sddm > /etc/X11/default-display-manager
+
+# Reuse the packaged spinner frames inside the Lark theme so boot does not
+# depend on another theme's path. The frames are GPL-licensed plymouth-themes
+# artwork; the Lark background, logo, and configuration are original.
+if [ -d /usr/share/plymouth/themes/spinner ]; then
+    cp /usr/share/plymouth/themes/spinner/*.png /usr/share/plymouth/themes/lark/ 2>/dev/null || true
+fi
+
+if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+    plymouth-set-default-theme -R lark >/dev/null 2>&1 || true
+fi
+
+systemctl enable sddm.service >/dev/null 2>&1 || true
+systemctl enable NetworkManager.service >/dev/null 2>&1 || true
+systemctl disable NetworkManager-wait-online.service >/dev/null 2>&1 || true
+systemctl enable fstrim.timer >/dev/null 2>&1 || true
+systemctl enable lark-apt-clean.timer >/dev/null 2>&1 || true
+systemctl enable bluetooth.service >/dev/null 2>&1 || true
+systemctl enable power-profiles-daemon.service >/dev/null 2>&1 || true
+systemctl enable thermald.service >/dev/null 2>&1 || true
+systemctl enable systemd-oomd.service >/dev/null 2>&1 || true
+systemctl enable systemd-timesyncd.service >/dev/null 2>&1 || true
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi

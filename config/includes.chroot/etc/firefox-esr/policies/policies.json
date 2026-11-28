@@ -1,0 +1,22 @@
+{
+  "policies": {
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisablePocket": true,
+    "DontCheckDefaultBrowser": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "DisplayBookmarksToolbar": "never",
+    "NoDefaultBookmarks": false,
+    "EnableTrackingProtection": {
+      "Value": true,
+      "Locked": false
+    },
+    "Preferences": {
+      "media.ffmpeg.vaapi.enabled": true,
+      "gfx.webrender.all": true,
+      "browser.tabs.unloadOnLowMemory": true,
+      "browser.low_commit_space_threshold_mb": 512
+    }
+  }
+}
