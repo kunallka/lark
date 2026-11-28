@@ -30,11 +30,50 @@ echo 'lark:lark' | chroot "$ROOT" chpasswd
 echo 'lark ALL=(ALL:ALL) ALL' > "$ROOT/etc/sudoers.d/10-lark"
 chmod 0440 "$ROOT/etc/sudoers.d/10-lark"
 
+# This is a sole-user laptop: no wallet password prompt, no file indexer, and
+# a smaller compressed-swap pool so the desktop leaves more RAM for apps.
+mkdir -p "$ROOT/home/lark/.config" "$ROOT/etc/xdg" "$ROOT/etc/systemd/system" "$ROOT/etc/sysctl.d"
+cat > "$ROOT/home/lark/.config/kwalletrc" <<'EOF'
+[Wallet]
+Enabled=false
+First Use=false
+EOF
+cat > "$ROOT/etc/xdg/kwalletrc" <<'EOF'
+[Wallet]
+Enabled=false
+First Use=false
+EOF
+cat > "$ROOT/home/lark/.config/baloofilerc" <<'EOF'
+[Basic Settings]
+Indexing-Enabled=false
+EOF
+cat > "$ROOT/etc/systemd/zram-generator.conf" <<'EOF'
+[zram0]
+zram-size = min(ram / 4, 2048)
+compression-algorithm = zstd
+swap-priority = 100
+fs-type = swap
+EOF
+cat > "$ROOT/etc/sysctl.d/90-lark.conf" <<'EOF'
+vm.swappiness = 100
+vm.page-cluster = 0
+vm.watermark_boost_factor = 0
+vm.watermark_scale_factor = 125
+vm.dirty_bytes = 268435456
+vm.dirty_background_bytes = 67108864
+vm.vfs_cache_pressure = 50
+EOF
+chroot "$ROOT" chown -R lark:lark /home/lark/.config
+chmod 600 "$ROOT/home/lark/.config/kwalletrc"
+for unit in ModemManager.service packagekit.service packagekit-offline-update.service fwupd.service unattended-upgrades.service avahi-daemon.service cups.service cups-browsed.service; do
+  ln -sf /dev/null "$ROOT/etc/systemd/system/$unit"
+done
+
 # Sign in automatically once; the user can change the password later.
 cat > "$ROOT/etc/sddm.conf.d/20-lark-autologin.conf" <<'EOF'
 [Autologin]
 User=lark
-Session=plasma
+Session=plasmax11
 Relogin=false
 EOF
 
