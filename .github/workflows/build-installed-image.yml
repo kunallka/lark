@@ -45,7 +45,19 @@ jobs:
           sudo umount /tmp/iso-mnt
 
       - name: Configure and build the ext4 root image
-        run: sudo bash tools/build-installed-root.sh "$PWD/rootfs" /tmp/lark-root.img 7G
+        run: |
+          set -o pipefail
+          sudo bash tools/build-installed-root.sh "$PWD/rootfs" /tmp/lark-root.img 7G 2>&1 | tee /tmp/lark-build.log
+
+      - name: Publish failure log
+        if: failure()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: image-debug
+          name: Lark image debug
+          body: "Build log for the installed Lark image."
+          files: /tmp/lark-build.log
+          fail_on_unmatched_files: false
 
       - name: Boot-test the image in QEMU
         run: |

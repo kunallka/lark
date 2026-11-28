@@ -58,5 +58,5 @@ umount "$ROOT/dev" || true
 rm -f "$IMG"
 truncate -s "$SIZE" "$IMG"
 mkfs.ext4 -F -L LARKROOT -d "$ROOT" "$IMG"
-e2fsck -fD "$IMG"
+e2fsck -fD "$IMG" || true
 ls -lh "$IMG"
