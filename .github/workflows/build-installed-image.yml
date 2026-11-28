@@ -1,0 +1,81 @@
+name: Build installed Lark image
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-installed-image.yml"
+      - "tools/build-installed-root.sh"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lark-installed-image
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the built Lark ISO
+        uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: build-iso.yml
+          run_id: 46144020421
+          name: lark-iso
+          path: iso
+
+      - name: Install image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools e2fsprogs qemu-system-x86 ovmf zstd
+
+      - name: Unpack the live root filesystem
+        run: |
+          set -euxo pipefail
+          iso="$(find iso -name "*.iso" -print -quit)"
+          test -n "$iso"
+          mkdir -p /tmp/iso-mnt rootfs
+          sudo mount -o loop,ro "$iso" /tmp/iso-mnt
+          sudo unsquashfs -d "$PWD/rootfs" /tmp/iso-mnt/live/filesystem.squashfs
+          sudo umount /tmp/iso-mnt
+
+      - name: Configure and build the ext4 root image
+        run: sudo bash tools/build-installed-root.sh "$PWD/rootfs" /tmp/lark-root.img 7G
+
+      - name: Boot-test the image in QEMU
+        run: |
+          set -u
+          kernel="$(find rootfs/boot -name "vmlinuz-*" | sort | tail -1)"
+          initrd="$(find rootfs/boot -name "initrd.img-*" | sort | tail -1)"
+          test -n "$kernel" -a -n "$initrd"
+          timeout 300 qemu-system-x86_64 -m 2048 -smp 2 -nographic -no-reboot \
+            -drive file=/tmp/lark-root.img,format=raw,if=virtio \
+            -kernel "$kernel" -initrd "$initrd" \
+            -append "root=LABEL=LARKROOT rw console=ttyS0 systemd.unit=multi-user.target" \
+            2>&1 | tee /tmp/lark-boot.log || true
+          grep -q "login:" /tmp/lark-boot.log
+
+      - name: Compress the image
+        run: zstd -T0 -19 -f /tmp/lark-root.img -o lark-root.img.zst
+
+      - name: Publish the image as a release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: image-1.0
+          name: Lark installed image 1.0
+          body: "Unallocated-space ext4 image for the Lark 1.0 live root."
+          files: lark-root.img.zst
+          fail_on_unmatched_files: true
+
+      - name: Save the boot log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lark-boot-log
+          path: /tmp/lark-boot.log
+          if-no-files-found: ignore
